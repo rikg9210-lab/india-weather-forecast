@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="India Weather Forecast — current conditions and tomorrow's forecast for places across India.">
+  <title>India Weather Forecast</title>
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">☀</span><span>India<span class="brand-light">Weather</span></span></a>
+    <span class="live-label"><i></i> LIVE FORECAST</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">WEATHER, WHEREVER YOU ARE</p>
+      <h1>India, at a glance.</h1>
+      <p class="subhead">Find live weather and tomorrow's forecast for states, districts, cities and villages across India.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Find a location">
+      <div class="field">
+        <label for="stateSelect">STATE / UNION TERRITORY</label>
+        <select id="stateSelect"><option value="">Loading states…</option></select>
+      </div>
+      <div class="field">
+        <label for="districtSelect">DISTRICT</label>
+        <select id="districtSelect" disabled><option value="">Choose a state first</option></select>
+      </div>
+      <button id="districtSearch" class="primary-btn" disabled>Get weather <span>→</span></button>
+      <div class="search-divider"><span>OR SEARCH ANY CITY / VILLAGE</span></div>
+      <form id="placeForm" class="place-search">
+        <input id="placeInput" type="search" placeholder="e.g. Asansol, Darjeeling, a village name…" autocomplete="off" required>
+        <button class="primary-btn" type="submit">Search <span>→</span></button>
+      </form>
+      <p class="hint">Tip: include the district or state with a village name to find the right place.</p>
+      <div id="suggestions" class="suggestions" hidden></div>
+      <div id="status" class="status" role="status" aria-live="polite">Choose a state and district, or search for a place.</div>
+    </section>
+
+    <section id="weather" class="weather-section" hidden>
+      <div class="location-heading">
+        <div><p class="eyebrow">WEATHER REPORT FOR</p><h2 id="locationName">—</h2><p id="locationMeta" class="muted"></p></div>
+        <button id="refreshBtn" class="refresh-btn" title="Refresh weather">↻ <span>Refresh</span></button>
+      </div>
+      <div class="weather-grid">
+        <article class="current-card">
+          <div class="card-top"><span>CURRENT WEATHER</span><span id="currentTime"></span></div>
+          <div class="current-main"><div><div id="currentIcon" class="weather-icon">☀️</div><div id="currentDescription" class="weather-description">—</div></div><div id="currentTemp" class="temperature">—°</div></div>
+          <div class="metric-row">
+            <div><span>FEELS LIKE</span><b id="feelsLike">—</b></div>
+            <div><span>HUMIDITY</span><b id="humidity">—</b></div>
+            <div><span>WIND</span><b id="wind">—</b></div>
+          </div>
+        </article>
+        <article class="tomorrow-card">
+          <div class="card-top"><span>TOMORROW'S FORECAST</span><span id="tomorrowDate"></span></div>
+          <div class="tomorrow-main"><div><div id="tomorrowIcon" class="weather-icon">🌤️</div><div id="tomorrowDescription" class="weather-description">—</div></div><div class="temp-range"><b id="tomorrowMax">—°</b><span id="tomorrowMin">—°</span></div></div>
+          <div class="metric-row">
+            <div><span>RAIN CHANCE</span><b id="rainChance">—</b></div>
+            <div><span>WIND</span><b id="tomorrowWind">—</b></div>
+            <div><span>UV INDEX</span><b id="uvIndex">—</b></div>
+          </div>
+        </article>
+      </div>
+      <p class="disclaimer">Forecasts are model-based estimates and may change. Always follow official IMD alerts for severe weather.</p>
+    </section>
+
+    <footer>
+      <span>Built for India · Responsive on mobile, tablet and desktop</span>
+      <span>Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Place directory: <a href="https://lgdirectory.gov.in/" target="_blank" rel="noreferrer">India LGD</a></span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
